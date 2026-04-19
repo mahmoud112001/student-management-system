@@ -1,0 +1,93 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Students</h1>
+      <p class="page-subtitle">{{ filtered.length }} student(s) found</p>
+    </div>
+    <a routerLink="/add" class="btn btn-primary">+ Add Student</a>
+  </div>
+
+  <!-- Search & Filter — Two-way binding [(ngModel)] + Event Binding (input) -->
+  <div class="search-bar">
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Search by name…"
+      [(ngModel)]="searchQuery"
+      (input)="applyFilter()">
+
+    <select class="form-input" style="max-width:220px"
+            [(ngModel)]="selectedDept"
+            (change)="applyFilter()">
+      <option value="">All Departments</option>
+      <!-- *ngFor on dropdown -->
+      <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+    </select>
+  </div>
+
+  <!-- Empty state — *ngIf -->
+  <div class="empty-state" *ngIf="filtered.length === 0">
+    <div class="empty-icon">🔍</div>
+    <h3>No students found</h3>
+    <p>Try a different search term or department</p>
+  </div>
+
+  <!-- Students grid — *ngFor -->
+  <div class="students-grid" *ngIf="filtered.length > 0">
+    <div
+      class="student-card"
+      *ngFor="let s of filtered">
+
+      <!-- Card header -->
+      <div class="student-card-header">
+        <!-- Property Binding: [style.background] -->
+        <div class="avatar" [style.background]="getAvatarColor(s.firstName)">
+          {{ s.firstName[0] }}{{ s.lastName[0] }}
+        </div>
+        <div>
+          <!-- Interpolation -->
+          <div class="student-card-name">{{ s.firstName }} {{ s.lastName }}</div>
+          <div class="student-card-email">{{ s.email }}</div>
+        </div>
+        <span class="badge" style="margin-left:auto" [class]="getBadgeClass(s.status)">
+          {{ s.status }}
+        </span>
+      </div>
+
+      <!-- Info grid -->
+      <div class="student-card-info">
+        <div>
+          <div class="info-label">Department</div>
+          <div class="info-value" style="font-size:11px">{{ s.department }}</div>
+        </div>
+        <div>
+          <div class="info-label">Year</div>
+          <div class="info-value">{{ s.year }}</div>
+        </div>
+        <div>
+          <div class="info-label">GPA</div>
+          <div class="info-value" [class]="getGpaClass(s.gpa)" style="font-size:18px;font-weight:600;font-family:'JetBrains Mono',monospace">
+            {{ s.gpa }}
+          </div>
+        </div>
+        <div>
+          <div class="info-label">Enrolled</div>
+          <div class="info-value">{{ s.enrollmentDate | date:'MMM yyyy' }}</div>
+        </div>
+      </div>
+
+      <!-- Actions — Event Binding (click) -->
+      <div class="student-card-actions">
+        <a [routerLink]="['/students', s.id]" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center">
+          View
+        </a>
+        <button class="btn btn-danger btn-sm" (click)="deleteStudent(s.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
