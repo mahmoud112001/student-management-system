@@ -1,0 +1,87 @@
+<div class="page">
+
+  <!-- Back link — Event Binding (click) -->
+  <div class="back-link" (click)="goBack()">← Back to Students</div>
+
+  <!-- Not found — *ngIf -->
+  <div class="empty-state" *ngIf="!student">
+    <div class="empty-icon">😕</div>
+    <h3>Student not found</h3>
+    <p>This record may have been deleted.</p>
+  </div>
+
+  <!-- Detail — *ngIf -->
+  <div *ngIf="student">
+
+    <!-- Hero header -->
+    <div class="detail-header">
+      <!-- Property Binding: [style.background] -->
+      <div class="avatar avatar-lg" [style.background]="avatarColor">
+        {{ student.firstName[0] }}{{ student.lastName[0] }}
+      </div>
+      <div>
+        <!-- Interpolation -->
+        <div class="detail-name">{{ student.firstName }} {{ student.lastName }}</div>
+        <div class="detail-email">{{ student.email }}</div>
+        <div class="detail-dept">{{ student.department }}</div>
+      </div>
+      <span class="badge" style="margin-left:auto" [class]="getBadgeClass(student.status)">
+        {{ student.status }}
+      </span>
+    </div>
+
+    <!-- Info blocks -->
+    <div class="detail-grid">
+
+      <!-- Academic info -->
+      <div class="detail-block">
+        <div class="detail-block-title">Academic Info</div>
+        <div class="detail-row">
+          <span class="detail-row-key">Year</span>
+          <span class="detail-row-val">{{ student.year }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-row-key">Enrolled</span>
+          <span class="detail-row-val">{{ student.enrollmentDate | date:'MMMM d, yyyy' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-row-key">Student ID</span>
+          <span class="detail-row-val text-green">#{{ student.id }}</span>
+        </div>
+        <div class="detail-row" style="border-bottom:none">
+          <span class="detail-row-key">Email</span>
+          <span class="detail-row-val">{{ student.email }}</span>
+        </div>
+      </div>
+
+      <!-- GPA block -->
+      <div class="detail-block">
+        <div class="detail-block-title">GPA Score</div>
+        <div style="font-size:40px;font-weight:600;font-family:'JetBrains Mono',monospace"
+             [style.color]="gpaBarColor">
+          {{ student.gpa }}
+        </div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px">out of 4.00</div>
+        <!-- GPA progress bar -->
+        <div class="gpa-bar-wrap" style="margin-top:16px">
+          <div class="gpa-bar"
+               [style.width.%]="gpaPercent"
+               [style.background]="gpaBarColor">
+          </div>
+        </div>
+        <div style="font-size:12px;color:#64748b;margin-top:8px">
+          {{ gpaPercent }}% of maximum GPA
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills — *ngIf + *ngFor -->
+    <div class="detail-block" *ngIf="student.skills.length > 0">
+      <div class="detail-block-title">Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-chip" *ngFor="let skill of student.skills">{{ skill }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>
